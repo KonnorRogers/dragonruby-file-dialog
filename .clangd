@@ -1,0 +1,9 @@
+CompileFlags:
+  Add: [
+    -shared,
+    -I./include/mruby,
+    -I./include,
+    -I./,
+    -I./nativefiledialog-extended/src/include,
+    -I/opt/homebrew/include
+  ]
