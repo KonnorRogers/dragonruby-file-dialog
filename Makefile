@@ -15,18 +15,32 @@ endif
 
 # Directories and files
 SOURCE := ./mygame/app/extension.c
-BUILD_DIR := mygame/native/$(PLATFORM)
-TARGET := $(BUILD_DIR)/ext.$(DLLEXT)
+BUILD_DIR := ./native/$(PLATFORM)
+TARGET := $(BUILD_DIR)/extension.$(DLLEXT)
+CC = clang
 
 # Compiler flags
 CFLAGS := -fPIC -shared
-INCLUDES := -isystem ./include -isystem ./ -I. -I./nativefiledialog-extended/src/include
+INCLUDES := -isystem ./include -isystem ./ -isystem ./include/mruby -I ./nativefiledialog-extended/src/include -L ./nativefiledialog-extended/build ./nativefiledialog-extended/build/src/libnfd.a -framework Cocoa -framework UniformTypeIdentifiers
+
+
+# OSTYPE=`uname -s`
+# if [ "x$OSTYPE" = "xDarwin" ]; then
+#   PLATFORM=macos
+#   DLLEXT=dylib
+# else
+#   PLATFORM=linux-amd64
+#   DLLEXT=so
+# fi
 
 all: clean build
 
+watch:
+	fswatch -ext cpp,c,h make -f Makefile
+
 build: $(SOURCE)
 	mkdir -p $(BUILD_DIR)
-	clang $(INCLUDES) $(CFLAGS) $(SOURCE) -o $(TARGET)
+	$(CC) $(INCLUDES) $(CFLAGS) $(SOURCE) -o $(TARGET)
 
 clean:
 	rm -rf mygame/native/
